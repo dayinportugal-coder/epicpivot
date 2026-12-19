@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EpicPivot — Epic Roll-up, Pivot Tables &amp; Time in Status for Jira Cloud</title>
+  <meta name="description" content="100% Atlassian Forge reporting app for Jira Cloud: Epic roll-ups, interactive pivot tables, worklogs, and Time in Status with zero external servers.">
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/epicpivot/">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f8f9;
+      --text: #172b4d;
+      --text-secondary: #44546f;
+      --text-muted: #626f86;
+      --border: #dcdfe4;
+      --accent: #0c66e4;
+      --accent-hover: #0055cc;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, "Helvetica Neue", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .brand-sep { color: var(--border); font-weight: 400; }
+    .brand-parent { color: var(--text-muted); font-weight: 500; }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+    }
+    .site-nav a { color: var(--text-secondary); font-weight: 500; }
+    .site-nav a[aria-current="page"] { color: var(--text); font-weight: 600; }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    .container.narrow {
+      max-width: 780px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+    }
+    h1 {
+      font-size: clamp(26px, 3.6vw, 36px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin: 0 0 14px;
+      color: var(--text);
+    }
+    h2 {
+      font-size: 20px;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      margin: 36px 0 12px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--text);
+    }
+    .lead {
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      margin: 0 0 24px;
+      max-width: 680px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 3px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--surface); text-decoration: none; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .meta-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 36px;
+      margin-top: 16px;
+    }
+    @media (max-width: 680px) {
+      .spec-grid { grid-template-columns: 1fr; }
+    }
+    .spec-item h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+    .spec-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      background: var(--surface);
+    }
+    td.num, th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .callout {
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin: 16px 0;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 13px;
+      background: var(--surface);
+      padding: 1px 5px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+    }
+    ul {
+      padding-left: 20px;
+      margin: 10px 0 16px;
+    }
+    li {
+      margin: 6px 0;
+      color: var(--text-secondary);
+    }
+    li strong { color: var(--text); }
+    .doc-meta {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin: 0 0 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links a { color: var(--text-secondary); }
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <a class="brand-parent" href="https://netmend.app/">Netmend</a>
+        <span class="brand-sep">/</span>
+        <a href="./index.html" style="color: var(--text);">EpicPivot</a>
+      </div>
+      <nav class="site-nav" aria-label="EpicPivot pages">
+        <a href="./index.html" aria-current="page">Overview</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="eyebrow">Jira Cloud App · Atlassian Forge</p>
+    <h1>Epic roll-up, worklogs, and Time in Status inside Jira Cloud.</h1>
+    <p class="lead">
+      EpicPivot replaces manual Jira-to-Excel reporting for engineering managers, PMO leads, and Scrum Masters.
+      It runs 100% on Atlassian Forge (<em>Runs on Atlassian</em>) with zero external servers and works out of the box
+      on both company-managed and team-managed projects.
+    </p>
+    <div class="actions">
+      <!-- Replace href with the live Atlassian Marketplace listing URL once approved -->
+      <a class="btn btn-primary" href="https://marketplace.atlassian.com/" rel="noopener">View on Atlassian Marketplace</a>
+      <a class="btn" href="mailto:dayinportugal@gmail.com?subject=EpicPivot%20Support">Contact support</a>
+    </div>
+    <p class="meta-note">30-day free trial via Atlassian Marketplace · Free up to 10 users · No external data egress.</p>
+
+    <h2>What it includes</h2>
+    <div class="spec-grid">
+      <div class="spec-item">
+        <h3>Epic Roll-up Hierarchy</h3>
+        <p>
+          Expandable Epic &rarr; Story/Task &rarr; Sub-task tree aggregating Story Points, Original Estimate,
+          Time Spent, Remaining Time, completion percentage, variance, and automated delivery risk alerts
+          (Over Budget, Overdue, Blocked, Stale, Unestimated).
+        </p>
+      </div>
+      <div class="spec-item">
+        <h3>Interactive Pivot Table</h3>
+        <p>
+          Group any project or custom JQL query by up to two dimensions: Epic, Assignee, Issue Type,
+          Priority, Status, Status Category, Sprint, Project, or Fix Version. Sort by logged hours,
+          estimates, story points, variance, or completion.
+        </p>
+      </div>
+      <div class="spec-item">
+        <h3>Time in Status &amp; Bottlenecks</h3>
+        <p>
+          Changelog-based status dwell analytics in both Business Hours (Mon&ndash;Fri) and Calendar Hours (24/7).
+          Reports issue count, visit count, average, median, P90, cycle share, and flags workflow bottlenecks.
+        </p>
+      </div>
+      <div class="spec-item">
+        <h3>Worklogs, Saved Views &amp; Exports</h3>
+        <p>
+          Filter worklogs by date range, contributor, and Epic. Save shared team views in Forge storage,
+          copy a Markdown executive summary in one click, export formula-safe CSVs, or pin the included
+          Dashboard Gadget.
+        </p>
+      </div>
+    </div>
+
+    <h2>Architecture &amp; Security</h2>
+    <div class="callout">
+      <strong>Runs on Atlassian (Zero External Egress):</strong> EpicPivot executes exclusively inside
+      Atlassian's Forge runtime and Forge Key-Value Storage. It declares zero external network permissions,
+      runs no third-party servers, uses no tracking cookies, and never sends Jira data to external AI or analytics services.
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Scope / Property</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>read:jira-work</code></td>
+          <td>Read-only access to projects, Epics, issues, sub-tasks, estimates, worklogs, and status changelogs.</td>
+        </tr>
+        <tr>
+          <td><code>read:jira-user</code></td>
+          <td>Read-only access to Jira user display names and account IDs for assignee and worklog grouping.</td>
+        </tr>
+        <tr>
+          <td><code>storage:app</code></td>
+          <td>Stores team-saved report configurations inside Atlassian-hosted Forge storage.</td>
+        </tr>
+        <tr>
+          <td>Permissions model</td>
+          <td>Executes strictly as the authenticated Jira user (<code>asUser()</code>), honoring all Jira project permissions.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Pricing (Atlassian Marketplace)</h2>
+    <p>All billing, trials, renewals, and cancellations are handled directly by Atlassian through the Atlassian Marketplace.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Jira Cloud Tier</th>
+          <th class="num">Monthly</th>
+          <th class="num">Annual</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Up to 10 users</td>
+          <td class="num">Free</td>
+          <td class="num">Free</td>
+        </tr>
+        <tr>
+          <td>11 &ndash; 100 users (example: 100 users)</td>
+          <td class="num">$108 / mo</td>
+          <td class="num">$1,080 / yr</td>
+        </tr>
+        <tr>
+          <td>101+ users</td>
+          <td class="num" colspan="2">Tiered per-user pricing on Atlassian Marketplace</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Support &amp; Documentation</h2>
+    <p>
+      For technical support, security questionnaires, or feedback, email
+      <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>.
+      Target initial response is within 2 business days for active paid subscriptions.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>EpicPivot for Jira Cloud · Published by Pedro Carvalho (<a href="https://netmend.app/">Netmend</a>)</div>
+      <div class="footer-links">
+        <a href="./index.html">Overview</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

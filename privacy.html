@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — EpicPivot for Jira Cloud</title>
+  <meta name="description" content="Privacy Policy for EpicPivot, a 100% Atlassian Forge Jira Cloud application with zero external servers and zero data egress.">
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/epicpivot/privacy.html">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f8f9;
+      --text: #172b4d;
+      --text-secondary: #44546f;
+      --text-muted: #626f86;
+      --border: #dcdfe4;
+      --accent: #0c66e4;
+      --accent-hover: #0055cc;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, "Helvetica Neue", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .brand-sep { color: var(--border); font-weight: 400; }
+    .brand-parent { color: var(--text-muted); font-weight: 500; }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+    }
+    .site-nav a { color: var(--text-secondary); font-weight: 500; }
+    .site-nav a[aria-current="page"] { color: var(--text); font-weight: 600; }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    .container.narrow {
+      max-width: 780px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+    }
+    h1 {
+      font-size: clamp(26px, 3.6vw, 36px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin: 0 0 14px;
+      color: var(--text);
+    }
+    h2 {
+      font-size: 20px;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      margin: 36px 0 12px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--text);
+    }
+    .lead {
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      margin: 0 0 24px;
+      max-width: 680px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 3px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--surface); text-decoration: none; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .meta-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 36px;
+      margin-top: 16px;
+    }
+    @media (max-width: 680px) {
+      .spec-grid { grid-template-columns: 1fr; }
+    }
+    .spec-item h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+    .spec-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      background: var(--surface);
+    }
+    td.num, th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .callout {
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin: 16px 0;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 13px;
+      background: var(--surface);
+      padding: 1px 5px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+    }
+    ul {
+      padding-left: 20px;
+      margin: 10px 0 16px;
+    }
+    li {
+      margin: 6px 0;
+      color: var(--text-secondary);
+    }
+    li strong { color: var(--text); }
+    .doc-meta {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin: 0 0 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links a { color: var(--text-secondary); }
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <a class="brand-parent" href="https://netmend.app/">Netmend</a>
+        <span class="brand-sep">/</span>
+        <a href="./index.html" style="color: var(--text);">EpicPivot</a>
+      </div>
+      <nav class="site-nav" aria-label="EpicPivot pages">
+        <a href="./index.html">Overview</a>
+        <a href="./privacy.html" aria-current="page">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container narrow">
+    <p class="eyebrow">Legal</p>
+    <h1>Privacy Policy &mdash; EpicPivot for Jira Cloud</h1>
+    <p class="doc-meta">
+      <strong>Effective Date:</strong> December 19, 2026 &nbsp;&middot;&nbsp;
+      <strong>Vendor:</strong> Pedro Carvalho &nbsp;&middot;&nbsp;
+      <strong>Contact:</strong> <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>
+    </p>
+
+    <h2>1. Overview</h2>
+    <p>
+      EpicPivot ("the App") is a Jira Cloud application built exclusively on <strong>Atlassian Forge</strong>
+      (<em>Runs on Atlassian</em>). Protecting your organization's data is built into the App's architecture:
+      the App does not operate external servers, does not transmit Jira data to third-party services, and does
+      not collect personal data outside Atlassian Cloud.
+    </p>
+
+    <h2>2. Data Accessed by the App</h2>
+    <p>
+      When authorized by your Jira Cloud administrator and used by licensed Jira users, EpicPivot requests the
+      following minimum Atlassian OAuth scopes:
+    </p>
+    <ul>
+      <li><code>read:jira-work</code>: Read-only access to Jira projects, issues, Epics, sub-tasks, estimates, worklogs, and status changelogs in order to render roll-ups, pivot tables, worklog reports, and Time in Status analytics.</li>
+      <li><code>read:jira-user</code>: Read-only access to Jira user display names and account identifiers to group reports by assignee and worklog author.</li>
+      <li><code>storage:app</code>: Access to Atlassian-hosted Forge Key-Value Storage exclusively to save and load user-created report views (view name, project key, JQL query, and UI filter settings).</li>
+    </ul>
+
+    <h2>3. Data Storage, Processing &amp; Zero External Egress</h2>
+    <ul>
+      <li><strong>100% Hosted on Atlassian:</strong> All backend logic and saved-view storage execute inside Atlassian's Forge runtime and storage infrastructure.</li>
+      <li><strong>No External Network Calls:</strong> EpicPivot declares zero external egress permissions in its Forge manifest. Jira issue data, worklogs, comments, and user profiles never leave Atlassian's cloud environment.</li>
+      <li><strong>No Analytics Trackers or Cookies:</strong> The App does not embed third-party analytics scripts, advertising pixels, or tracking cookies.</li>
+      <li><strong>No AI / LLM Transmission:</strong> The App performs all calculations deterministically inside Forge and never sends customer data to external AI or model providers.</li>
+    </ul>
+
+    <h2>4. Data Retention &amp; Deletion</h2>
+    <ul>
+      <li>Jira issue data is processed transiently in memory to render your requested report and is never copied or persisted outside Jira.</li>
+      <li>Saved report views stored in Atlassian Forge Storage remain available until deleted by a user or administrator inside the App, or until the App is uninstalled from your Jira Cloud site, upon which Atlassian manages app storage deletion according to Forge lifecycle policies.</li>
+    </ul>
+
+    <h2>5. Subprocessors</h2>
+    <p>
+      Because EpicPivot runs 100% on Atlassian Forge with zero external egress, the Vendor uses no external
+      data subprocessors beyond Atlassian Pty Ltd (as your Jira Cloud &amp; Forge platform provider).
+    </p>
+
+    <h2>6. Security</h2>
+    <ul>
+      <li>The App operates strictly under the permissions of the authenticated Jira user (<code>asUser()</code>), respecting all Jira project permissions and issue security schemes.</li>
+      <li>CSV exports include formula-injection escaping to protect spreadsheet users.</li>
+    </ul>
+
+    <h2>7. Contact</h2>
+    <p>
+      For privacy inquiries, data protection questions, or security reviews, contact
+      <strong>Pedro Carvalho</strong> at <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>EpicPivot for Jira Cloud · Published by Pedro Carvalho (<a href="https://netmend.app/">Netmend</a>)</div>
+      <div class="footer-links">
+        <a href="./index.html">Overview</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
