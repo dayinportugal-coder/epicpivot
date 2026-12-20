@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jira Cloud Epic Roll-up: Story Points, Estimates & % Done — EpicPivot</title>
+  <meta name="description" content="Roll up Story Points, Original Estimates, Time Spent, Remaining Time, and % Done across Epic -> Issue -> Sub-task in company-managed and team-managed Jira Cloud projects." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/epicpivot/guides/jira-epic-rollup.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Jira Cloud Epic Roll-up: Story Points, Estimates & % Done — EpicPivot" />
+  <meta property="og:description" content="Roll up Story Points, Original Estimates, Time Spent, Remaining Time, and % Done across Epic -> Issue -> Sub-task in company-managed and team-managed Jira Cloud projects." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/epicpivot/guides/jira-epic-rollup.html" />
+  <link rel="stylesheet" href="../guides.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Jira Cloud Epic Roll-up: Track Story Points, Estimates & % Done Without Excel","description":"Roll up Story Points, Original Estimates, Time Spent, Remaining Time, and % Done across Epic -> Issue -> Sub-task in company-managed and team-managed Jira Cloud projects.","datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Pedro Carvalho Apps"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/epicpivot/guides/jira-epic-rollup.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does EpicPivot work with both company-managed and team-managed Jira Cloud projects?","acceptedAnswer":{"@type":"Answer","text":"Yes. EpicPivot rolls up Story Points, estimates, time tracking, and % Done across Epic -> Issue -> Sub-task in both company-managed and team-managed projects."}},{"@type":"Question","name":"Does EpicPivot send Jira issue data to external servers?","acceptedAnswer":{"@type":"Answer","text":"No. EpicPivot is built 100% on Atlassian Forge (Runs on Atlassian) with zero external servers and zero data egress, which also makes it future-proof ahead of Atlassian Connect End of Support on January 31, 2027."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"EpicPivot","item":"https://dayinportugal-coder.github.io/epicpivot/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://dayinportugal-coder.github.io/epicpivot/guides/"},{"@type":"ListItem","position":3,"name":"Jira Cloud Epic Roll-up: Track Story Points, Estimates & % Done Without Excel","item":"https://dayinportugal-coder.github.io/epicpivot/guides/jira-epic-rollup.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">EP</span>
+      <span>EpicPivot</span>
+      <span class="brand-sub">for Jira Cloud</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../index.html">Overview</a>
+      <a href="../guides/index.html" aria-current="page">Guides</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">EpicPivot</a> / <a href="./index.html">Guides</a></div>
+  <span class="eyebrow">Jira Cloud Reporting Guide</span>
+  <h1>Jira Cloud Epic Roll-up: Track Story Points, Estimates & % Done Without Excel</h1>
+  <p class="lead">Native Jira Cloud still makes engineering managers export issues to spreadsheets just to see whether an Epic is over budget or behind schedule. Here is how to get live Epic roll-ups across both company-managed and team-managed projects.</p>
+  <div class="meta">Updated December 20, 2026 &middot; EpicPivot for Jira Cloud &middot; 100% Atlassian Forge (Runs on Atlassian)</div>
+
+  
+  <h2>Why native Jira Epic roll-ups fall short for delivery teams</h2>
+  <p>Out of the box, Jira Cloud's Timeline and Backlog views show partial progress bars, but they leave critical gaps during sprint reviews and PMO check-ins:</p>
+  <ul>
+    <li><strong>Mixed project types:</strong> Many organizations run both <em>company-managed</em> and <em>team-managed</em> Jira Cloud projects, where Story Points and Parent/Epic fields behave differently.</li>
+    <li><strong>No combined effort + budget roll-up:</strong> You need Story Points, Original Estimate, Time Spent, Remaining Time, and % Done rolled up together from <strong>Epic &rarr; Issue &rarr; Sub-task</strong>.</li>
+    <li><strong>Hidden delivery risks:</strong> Native views do not automatically flag Epics that are <strong>Over Budget</strong>, <strong>Overdue</strong>, <strong>Blocked</strong>, <strong>Stale</strong>, or <strong>Unestimated</strong>.</li>
+  </ul>
+
+  <figure class="screenshot">
+    <img src="../assets/screen-1-epic-rollup.png" alt="EpicPivot Jira Cloud Epic Roll-up view showing Story Points, Time Spent, % Done, and risk alerts" loading="lazy" />
+    <figcaption>EpicPivot rolls up Story Points, Original Estimates, Time Spent, Remaining Time, and automatic risk alerts across Epic &rarr; Issue &rarr; Sub-task.</figcaption>
+  </figure>
+
+  <h2>Native Jira vs. Legacy Connect Apps vs. Forge-Native EpicPivot</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Requirement</th>
+          <th>Native Jira + Excel</th>
+          <th>Legacy Connect Reporting Apps</th>
+          <th>EpicPivot (100% Forge)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Company-managed &amp; team-managed roll-up</td>
+          <td>Manual spreadsheet joins</td>
+          <td>Varies by plugin</td>
+          <td>Unified Epic &rarr; Issue &rarr; Sub-task roll-up</td>
+        </tr>
+        <tr>
+          <td>Automatic risk detection</td>
+          <td>Manual formulas</td>
+          <td>Limited / complex setup</td>
+          <td>Built-in Over Budget, Overdue, Blocked, Stale &amp; Unestimated flags</td>
+        </tr>
+        <tr>
+          <td>Architecture &amp; Connect EOS (Jan 31, 2027)</td>
+          <td>N/A</td>
+          <td>Legacy Connect (external servers)</td>
+          <td><strong>100% Runs on Atlassian</strong> (zero external servers, zero egress)</td>
+        </tr>
+        <tr>
+          <td>Setup time</td>
+          <td>Hours every week</td>
+          <td>Admin config + InfoSec review</td>
+          <td>Under 30 seconds inside Jira Cloud</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>How to run an Epic health check in 30 seconds</h2>
+  <ol>
+    <li>Select any Jira Cloud project or custom JQL query inside EpicPivot.</li>
+    <li>Inspect rolled-up <strong>Story Points</strong>, <strong>Original Estimate</strong>, <strong>Time Spent</strong>, <strong>Remaining Time</strong>, and <strong>% Done</strong> for every Epic in one hierarchy view.</li>
+    <li>Filter immediately by risk signal (<em>Over Budget</em>, <em>Overdue</em>, <em>Blocked</em>, <em>Stale</em>, or <em>Unestimated</em>) before your sprint review or executive update.</li>
+    <li>Drill down into weekly contributor worklogs or export clean data when stakeholders ask for a snapshot.</li>
+  </ol>
+
+  <h2>Related Jira reporting guides</h2>
+  <ul>
+    <li><a href="./jira-pivot-table-reporting.html">Jira Pivot Table Reporting: Replace Weekly Jira-to-Excel Exports</a></li>
+    <li><a href="./jira-time-in-status.html">Jira Time in Status &amp; Cycle-Time Bottlenecks Guide</a></li>
+  </ul>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item"><h3>Does EpicPivot work with both company-managed and team-managed Jira Cloud projects?</h3><p>Yes. EpicPivot rolls up Story Points, estimates, time tracking, and % Done across Epic -> Issue -> Sub-task in both company-managed and team-managed projects.</p></div>
+  <div class="faq-item"><h3>Does EpicPivot send Jira issue data to external servers?</h3><p>No. EpicPivot is built 100% on Atlassian Forge (Runs on Atlassian) with zero external servers and zero data egress, which also makes it future-proof ahead of Atlassian Connect End of Support on January 31, 2027.</p></div>
+
+  <div class="cta-box">
+    <h2>About EpicPivot for Jira Cloud</h2>
+    <p>EpicPivot is a 100% Forge-native (<strong>Runs on Atlassian</strong>) reporting app for Jira Cloud with zero external servers and zero data egress. Currently submitted for Atlassian Marketplace review &mdash; email <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a> to be notified on listing approval or request early evaluation details.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="../index.html">View product overview</a>
+      <a class="btn btn-secondary" href="mailto:dayinportugal@gmail.com?subject=EpicPivot%20Early%20Access%20%2F%20Evaluation">Request evaluation info</a>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="../index.html">Overview</a>
+      <a href="../guides/index.html">Guides</a>
+      <a href="../privacy.html">Privacy Policy</a>
+      <a href="../terms.html">Terms of Service</a>
+    </div>
+    <div>More B2B apps by Pedro Carvalho Apps:
+      <a href="https://dayinportugal-coder.github.io/clearsubitems-docs/">ClearSubitems (monday.com)</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/clearapprove/">ClearApprove (Confluence)</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/clearsla/">ClearSLA (Jira &amp; JSM)</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/clearcheck/">ClearCheck (Jira)</a>
+    </div>
+    <div>Vendor: Pedro Carvalho Apps &middot; <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jira Cloud Time in Status & Cycle-Time Bottleneck Report — EpicPivot</title>
+  <meta name="description" content="Measure Jira Cloud Time in Status using Business Hours or Calendar Hours with Avg, Median, and P90 percentiles to find where issues stall before delivery." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/epicpivot/guides/jira-time-in-status.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Jira Cloud Time in Status & Cycle-Time Bottleneck Report — EpicPivot" />
+  <meta property="og:description" content="Measure Jira Cloud Time in Status using Business Hours or Calendar Hours with Avg, Median, and P90 percentiles to find where issues stall before delivery." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/epicpivot/guides/jira-time-in-status.html" />
+  <link rel="stylesheet" href="../guides.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Jira Time in Status & Cycle-Time Bottlenecks: Business Hours vs. Calendar Hours","description":"Measure Jira Cloud Time in Status using Business Hours or Calendar Hours with Avg, Median, and P90 percentiles to find where issues stall before delivery.","datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Pedro Carvalho Apps"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/epicpivot/guides/jira-time-in-status.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does EpicPivot calculate Time in Status in both Business Hours and Calendar Hours?","acceptedAnswer":{"@type":"Answer","text":"Yes. EpicPivot supports both Business Hours and Calendar Hours along with Avg, Median, and P90 aggregations."}},{"@type":"Question","name":"Is any external database required to compute Time in Status?","acceptedAnswer":{"@type":"Answer","text":"No. EpicPivot computes Time in Status directly inside Atlassian Forge using your Jira Cloud issue changelogs with zero external data egress."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"EpicPivot","item":"https://dayinportugal-coder.github.io/epicpivot/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://dayinportugal-coder.github.io/epicpivot/guides/"},{"@type":"ListItem","position":3,"name":"Jira Time in Status & Cycle-Time Bottlenecks: Business Hours vs. Calendar Hours","item":"https://dayinportugal-coder.github.io/epicpivot/guides/jira-time-in-status.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">EP</span>
+      <span>EpicPivot</span>
+      <span class="brand-sub">for Jira Cloud</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../index.html">Overview</a>
+      <a href="../guides/index.html" aria-current="page">Guides</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">EpicPivot</a> / <a href="./index.html">Guides</a></div>
+  <span class="eyebrow">Jira Cycle-Time Guide</span>
+  <h1>Jira Time in Status & Cycle-Time Bottlenecks: Business Hours vs. Calendar Hours</h1>
+  <p class="lead">Average cycle time alone hides where work actually gets stuck. Measuring Time in Status with Business Hours, Median, and P90 percentiles exposes code-review queues, QA bottlenecks, and waiting states immediately.</p>
+  <div class="meta">Updated December 20, 2026 &middot; EpicPivot for Jira Cloud &middot; 100% Atlassian Forge (Runs on Atlassian)</div>
+
+  
+  <h2>Why Business Hours and P90 matter in Jira Time in Status</h2>
+  <p>Counting raw 24/7 calendar hours makes a Friday-afternoon ticket look like a 64-hour bottleneck by Monday morning. And relying only on the mean (average) lets one 45-day outlier distort your entire sprint metric.</p>
+  <ul>
+    <li><strong>Business Hours vs. Calendar Hours:</strong> Switch cleanly between working-hours calculations and 24/7 calendar time depending on whether you are auditing an engineering workflow or a 24/7 operations queue.</li>
+    <li><strong>Avg, Median, and P90 together:</strong> Use <strong>Median</strong> to understand typical throughput and <strong>P90</strong> to catch tail-latency tickets that hurt predictability.</li>
+    <li><strong>Status-by-status breakdown:</strong> See instantly whether delay is happening in <em>In Review</em>, <em>Waiting for QA</em>, or <em>Blocked</em>.</li>
+  </ul>
+
+  <figure class="screenshot">
+    <img src="../assets/screen-3-time-in-status.png" alt="EpicPivot Jira Cloud Time in Status report showing Business Hours, Calendar Hours, Avg, Median, and P90" loading="lazy" />
+    <figcaption>EpicPivot Time in Status view surfaces workflow bottlenecks across statuses with Business Hours, Calendar Hours, Avg, Median, and P90 metrics.</figcaption>
+  </figure>
+
+  <h2>Practical retrospective workflow</h2>
+  <ol>
+    <li>Open EpicPivot's <strong>Time in Status</strong> view for the last 2–3 sprints.</li>
+    <li>Switch to <strong>Business Hours</strong> and sort statuses by <strong>P90</strong> duration.</li>
+    <li>Identify the single queue state (usually <em>Code Review</em> or <em>QA</em>) consuming the highest share of non-active wait time.</li>
+    <li>Pair that finding with EpicPivot's <strong>Pivot Table</strong> by Assignee to rebalance reviewers before the next sprint starts.</li>
+  </ol>
+
+  <h2>Related Jira reporting guides</h2>
+  <ul>
+    <li><a href="./jira-epic-rollup.html">Jira Cloud Epic Roll-up: Track Story Points, Estimates &amp; % Done</a></li>
+    <li><a href="./jira-pivot-table-reporting.html">Jira Pivot Table Reporting: Replace Weekly Jira-to-Excel Exports</a></li>
+  </ul>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item"><h3>Does EpicPivot calculate Time in Status in both Business Hours and Calendar Hours?</h3><p>Yes. EpicPivot supports both Business Hours and Calendar Hours along with Avg, Median, and P90 aggregations.</p></div>
+  <div class="faq-item"><h3>Is any external database required to compute Time in Status?</h3><p>No. EpicPivot computes Time in Status directly inside Atlassian Forge using your Jira Cloud issue changelogs with zero external data egress.</p></div>
+
+  <div class="cta-box">
+    <h2>About EpicPivot for Jira Cloud</h2>
+    <p>EpicPivot is a 100% Forge-native (<strong>Runs on Atlassian</strong>) reporting app for Jira Cloud with zero external servers and zero data egress. Currently submitted for Atlassian Marketplace review &mdash; email <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a> to be notified on listing approval or request early evaluation details.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="../index.html">View product overview</a>
+      <a class="btn btn-secondary" href="mailto:dayinportugal@gmail.com?subject=EpicPivot%20Early%20Access%20%2F%20Evaluation">Request evaluation info</a>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="../index.html">Overview</a>
+      <a href="../guides/index.html">Guides</a>
+      <a href="../privacy.html">Privacy Policy</a>
+      <a href="../terms.html">Terms of Service</a>
+    </div>
+    <div>More B2B apps by Pedro Carvalho Apps:
+      <a href="https://dayinportugal-coder.github.io/clearsubitems-docs/">ClearSubitems (monday.com)</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/clearapprove/">ClearApprove (Confluence)</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/clearsla/">ClearSLA (Jira &amp; JSM)</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/clearcheck/">ClearCheck (Jira)</a>
+    </div>
+    <div>Vendor: Pedro Carvalho Apps &middot; <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a></div>
+  </div>
+</footer>
+</body>
+</html>
