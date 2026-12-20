@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="google-site-verification" content="v2spxX30j-b6AgqfJEBOlAKYv5u5RGlog5oxNXusThg" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jira Cross-Project Epic Rollup Report — Lightweight Alternative to Structure &amp; Advanced Roadmaps | EpicPivot</title>
+  <meta name="description" content="Compare EpicPivot vs heavier Jira portfolio suites and manual Excel exports. 100% Runs on Atlassian Forge app for cross-project Epic roll-ups, pivot tables, worklogs, and Time in Status.">
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/epicpivot/jira-epic-rollup-reporting-alternative.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Jira Cross-Project Epic Rollup Report — Lightweight Alternative to Structure &amp; Advanced Roadmaps">
+  <meta property="og:description" content="Native Atlassian Forge reporting for Jira Cloud: Epic roll-ups, interactive 2D pivot tables, worklogs, and Time in Status with zero external servers.">
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/epicpivot/jira-epic-rollup-reporting-alternative.html">
+  <meta property="og:site_name" content="EpicPivot by Pedro Carvalho Apps">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "EpicPivot for Jira Cloud",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Atlassian Jira Cloud",
+      "url": "https://dayinportugal-coder.github.io/epicpivot/",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Pedro Carvalho Apps",
+        "email": "dayinportugal@gmail.com"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Free for up to 10 Jira Cloud users; 30-day free trial and tiered per-user pricing on Atlassian Marketplace ($108/month or $1,080/year at 100 users)."
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is EpicPivot different from heavier portfolio suites like Structure or Jira Plans (Advanced Roadmaps)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Full portfolio suites are built for multi-layer hierarchy editing, scenario planning, and complex custom formulas, which often require dedicated Jira administrator configuration. EpicPivot focuses specifically on fast, read-only reporting: cross-project Epic roll-ups, two-dimensional pivot tables, worklog summaries, and Time in Status analytics that work immediately on both company-managed and team-managed projects."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does EpicPivot send Jira data to external servers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. EpicPivot is built 100% on Atlassian Forge (Runs on Atlassian) using Forge Key-Value Storage for saved views. It declares zero external network egress permissions and executes strictly as the authenticated Jira user (asUser())."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does EpicPivot cost on Atlassian Marketplace?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "EpicPivot is free for Jira Cloud sites up to 10 users. Paid tiers include a 30-day free trial via Atlassian Marketplace, with example pricing of $108/month or $1,080/year at 100 users and tiered per-user pricing above 100 users."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f8f9;
+      --text: #172b4d;
+      --text-secondary: #44546f;
+      --text-muted: #626f86;
+      --border: #dcdfe4;
+      --accent: #0c66e4;
+      --accent-hover: #0055cc;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, "Helvetica Neue", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .brand-sep { color: var(--border); font-weight: 400; }
+    .brand-parent { color: var(--text-muted); font-weight: 500; }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+    }
+    .site-nav a { color: var(--text-secondary); font-weight: 500; }
+    .site-nav a[aria-current="page"] { color: var(--text); font-weight: 600; }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    .container.narrow {
+      max-width: 780px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+    }
+    h1 {
+      font-size: clamp(26px, 3.6vw, 36px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin: 0 0 14px;
+      color: var(--text);
+    }
+    h2 {
+      font-size: 20px;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      margin: 36px 0 12px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--text);
+    }
+    .lead {
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      margin: 0 0 24px;
+      max-width: 680px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 3px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--surface); text-decoration: none; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .meta-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 36px;
+      margin-top: 16px;
+    }
+    @media (max-width: 680px) {
+      .spec-grid { grid-template-columns: 1fr; }
+    }
+    .spec-item h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+    .spec-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      background: var(--surface);
+    }
+    td.num, th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .callout {
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin: 16px 0;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 13px;
+      background: var(--surface);
+      padding: 1px 5px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+    }
+    ul {
+      padding-left: 20px;
+      margin: 10px 0 16px;
+    }
+    li {
+      margin: 6px 0;
+      color: var(--text-secondary);
+    }
+    li strong { color: var(--text); }
+    .doc-meta {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin: 0 0 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links a { color: var(--text-secondary); }
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <a class="brand-parent" href="./index.html">Pedro Carvalho Apps</a>
+        <span class="brand-sep">/</span>
+        <a href="./index.html" style="color: var(--text);">EpicPivot</a>
+      </div>
+      <nav class="site-nav" aria-label="EpicPivot pages">
+        <a href="./index.html">Overview</a>
+        <a href="./guides/">Guides</a>
+        <a href="./jira-epic-rollup-reporting-alternative.html" aria-current="page">Comparison</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="eyebrow">Jira Cloud Reporting Comparison · Runs on Atlassian</p>
+    <h1>Jira Cross-Project Epic Rollup Report: A Lightweight Alternative to Heavy Portfolio Suites</h1>
+    <p class="lead">
+      Engineering managers, PMO leads, and Scrum Masters often need one straightforward view: how many Story Points,
+      estimated hours, and logged hours sit under each Epic across projects — plus where work is getting stuck.
+      EpicPivot delivers cross-project Epic roll-ups, interactive pivot tables, worklogs, and Time in Status
+      directly inside Jira Cloud without external servers or complex hierarchy setup.
+    </p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="./index.html">Explore EpicPivot Overview</a>
+      <a class="btn" href="./guides/jira-epic-rollup.html">Read Epic Roll-up Guide</a>
+      <a class="btn" href="mailto:dayinportugal@gmail.com?subject=EpicPivot%20Evaluation">Email Support</a>
+    </div>
+    <p class="meta-note">100% Atlassian Forge (Runs on Atlassian) · Free up to 10 users · 30-day free trial via Atlassian Marketplace.</p>
+
+    <h2>When Teams Look for a Lightweight Alternative</h2>
+    <p>
+      Many Jira Cloud teams start by exporting CSVs to Excel every Friday, or by evaluating large portfolio suites
+      such as Structure or Jira Premium's Plans (Advanced Roadmaps). Each approach serves a different use case:
+    </p>
+    <ul>
+      <li><strong>Manual CSV &amp; Excel exports</strong> require repetitive cleanup, lose live status accuracy within hours, and move sensitive Jira issue data onto local spreadsheets.</li>
+      <li><strong>Full portfolio &amp; hierarchy suites</strong> are designed for multi-level roadmap editing, custom scripting, and enterprise capacity modeling — useful when you need to reorganize hierarchies at scale, but often more administration than a team needs for weekly delivery reporting.</li>
+      <li><strong>EpicPivot</strong> focuses on immediate, zero-maintenance reporting inside Jira Cloud: open a project or JQL query and inspect Epic roll-ups, pivot tables, worklogs, and status bottlenecks in seconds.</li>
+    </ul>
+
+    <h2>Side-by-Side Architecture &amp; Capability Comparison</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Evaluation Criteria</th>
+          <th>EpicPivot (Runs on Atlassian)</th>
+          <th>Heavy Portfolio Suites (Category)</th>
+          <th>Manual Jira CSV &rarr; Excel</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Primary Focus</strong></td>
+          <td>Cross-project Epic roll-up, 2D pivot tables, worklogs &amp; Time in Status</td>
+          <td>Multi-layer hierarchy authoring, roadmap planning &amp; custom formula engines</td>
+          <td>Ad-hoc spreadsheet manipulation outside Jira</td>
+        </tr>
+        <tr>
+          <td><strong>Setup &amp; Admin Overhead</strong></td>
+          <td>Works out of the box on company-managed &amp; team-managed projects</td>
+          <td>Typically requires admin setup for hierarchy schemas, generators, or plan sources</td>
+          <td>Manual column mapping &amp; pivot rebuild every reporting cycle</td>
+        </tr>
+        <tr>
+          <td><strong>Hosting &amp; Data Residency</strong></td>
+          <td>100% Atlassian Forge &amp; Forge KVS; zero external servers or egress</td>
+          <td>Varies by vendor (often vendor-hosted cloud infrastructure or plan tier upgrades)</td>
+          <td>Data leaves Jira onto local drives and email attachments</td>
+        </tr>
+        <tr>
+          <td><strong>Permissions Model</strong></td>
+          <td>Executes strictly as the signed-in Jira user (<code>asUser()</code>)</td>
+          <td>App-level permissions plus Jira project permissions</td>
+          <td>Uncontrolled once exported</td>
+        </tr>
+        <tr>
+          <td><strong>Delivery Risk Flags</strong></td>
+          <td>Built-in Over Budget, Overdue, Blocked, Stale &amp; Unestimated alerts</td>
+          <td>Usually configured via custom columns or rules</td>
+          <td>Manual spreadsheet formulas</td>
+        </tr>
+        <tr>
+          <td><strong>Time in Status Analytics</strong></td>
+          <td>Included (Business Hours Mon&ndash;Fri &amp; 24/7 Calendar Hours, avg/median/P90)</td>
+          <td>Often requires a separate Marketplace app</td>
+          <td>Not available in standard CSV exports</td>
+        </tr>
+        <tr>
+          <td><strong>Exports &amp; Sharing</strong></td>
+          <td>Saved team views in Forge storage, 1-click Markdown summary, formula-safe CSV, Dashboard Gadget</td>
+          <td>Suite-specific views and exports</td>
+          <td>Static files only</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>What You Get Out of the Box in EpicPivot</h2>
+    <div class="spec-grid">
+      <div class="spec-item">
+        <h3>Expandable Epic Roll-up Tree</h3>
+        <p>
+          Drill from Epic &rarr; Story/Task &rarr; Sub-task across any project or custom JQL query. Automatically
+          aggregates Story Points, Original Estimate, Time Spent, Remaining Time, completion %, and variance.
+        </p>
+      </div>
+      <div class="spec-item">
+        <h3>Two-Dimensional Pivot Table</h3>
+        <p>
+          Slice delivery data by any two dimensions: Epic, Assignee, Issue Type, Priority, Status, Status Category,
+          Sprint, Project, or Fix Version — without leaving Jira Cloud.
+        </p>
+      </div>
+      <div class="spec-item">
+        <h3>Business-Hours Time in Status</h3>
+        <p>
+          Reads Jira issue changelogs to calculate issue count, visit count, average, median, P90 dwell time,
+          and cycle share in Business Hours (Mon&ndash;Fri) or Calendar Hours (24/7).
+        </p>
+      </div>
+      <div class="spec-item">
+        <h3>Security-First Forge Architecture</h3>
+        <p>
+          Uses minimal read-only Jira scopes (<code>read:jira-work</code>, <code>read:jira-user</code>) plus
+          <code>storage:app</code> for saved views. Zero external APIs, zero third-party databases, zero tracking cookies.
+        </p>
+      </div>
+    </div>
+
+    <h2>Transparent Pricing on Atlassian Marketplace</h2>
+    <p>All trials, billing, renewals, and cancellations are handled directly by Atlassian:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Jira Cloud User Tier</th>
+          <th class="num">Monthly</th>
+          <th class="num">Annual</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Up to 10 users</td>
+          <td class="num"><strong>Free ($0)</strong></td>
+          <td class="num"><strong>Free ($0)</strong></td>
+        </tr>
+        <tr>
+          <td>11 &ndash; 100 users (example: 100 users)</td>
+          <td class="num">$108 / mo</td>
+          <td class="num">$1,080 / yr</td>
+        </tr>
+        <tr>
+          <td>101+ users</td>
+          <td class="num" colspan="2">Tiered per-user pricing on Atlassian Marketplace</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Frequently Asked Questions</h2>
+    <h3>Should we choose EpicPivot or a full portfolio suite?</h3>
+    <p>
+      Choose a full portfolio suite if you need to author multi-level SAFe hierarchies above Epics, run resource
+      capacity simulations, or write custom spreadsheet formulas across issues. Choose EpicPivot if you want fast,
+      secure cross-project Epic roll-ups, pivot tables, worklog reporting, and Time in Status inside Jira Cloud with
+      zero external data egress.
+    </p>
+
+    <h3>Does EpicPivot work with both company-managed and team-managed Jira projects?</h3>
+    <p>
+      Yes. EpicPivot queries native Jira Cloud issue hierarchies and works across both company-managed and
+      team-managed projects, including cross-project JQL filters.
+    </p>
+
+    <h3>How can we evaluate EpicPivot for our Jira Cloud site?</h3>
+    <p>
+      EpicPivot includes a 30-day free trial via the Atlassian Marketplace (and is free up to 10 users). For security
+      questionnaires or evaluation help, contact <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>&copy; 2026 Pedro Carvalho Apps · EpicPivot for Jira Cloud (Runs on Atlassian)</div>
+      <div class="footer-links">
+        <a href="./index.html">Overview</a>
+        <a href="./guides/">Guides</a>
+        <a href="./jira-epic-rollup-reporting-alternative.html">Comparison</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
