@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jira Epic Rollup vs. Spreadsheets vs. EpicPivot</title>
+  <meta name="description" content="Compare native Jira epic views, manual CSV/Excel exports, and EpicPivot for cross-project story points, hours, and delivery risk tracking." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/epicpivot/jira-epic-rollup-vs-spreadsheets.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Jira Epic Rollup vs. Spreadsheets vs. EpicPivot" />
+  <meta property="og:description" content="Compare native Jira epic views, manual CSV/Excel exports, and EpicPivot for cross-project story points, hours, and delivery risk tracking." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/epicpivot/jira-epic-rollup-vs-spreadsheets.html" />
+  <link rel="stylesheet" href="./guides.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Native Jira Epic Roll-up vs. Exporting to Spreadsheets vs. EpicPivot","description":"Compare native Jira epic views, manual CSV/Excel exports, and EpicPivot for cross-project story points, hours, and delivery risk tracking.","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Day in Portugal"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/epicpivot/jira-epic-rollup-vs-spreadsheets.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can EpicPivot replace Jira-to-Excel pivot tables?","acceptedAnswer":{"@type":"Answer","text":"Yes. EpicPivot includes an interactive Pivot Table that groups any project or custom JQL query by up to two dimensions (Epic, Assignee, Issue Type, Priority, Status, Status Category, Sprint, Project, or Fix Version) and sorts by logged hours, estimates, story points, variance, or completion."}},{"@type":"Question","name":"How much does EpicPivot cost for small teams?","acceptedAnswer":{"@type":"Answer","text":"EpicPivot is free for up to 10 Jira Cloud users and includes a 30-day free trial via the Atlassian Marketplace for larger tiers."}},{"@type":"Question","name":"Does EpicPivot modify any Jira issues or custom fields?","acceptedAnswer":{"@type":"Answer","text":"No. EpicPivot only requests read-only Jira scopes (read:jira-work and read:jira-user) plus app storage for saved report views."}},{"@type":"Question","name":"Can I still export to CSV for stakeholders outside Jira?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can save recurring views in EpicPivot and export clean CSVs whenever an external stakeholder needs a file."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Day in Portugal Apps","item":"https://dayinportugal-coder.github.io/"},{"@type":"ListItem","position":2,"name":"EpicPivot","item":"https://dayinportugal-coder.github.io/epicpivot/"},{"@type":"ListItem","position":3,"name":"Native Jira Epic Roll-up vs. Exporting to Spreadsheets vs. EpicPivot","item":"https://dayinportugal-coder.github.io/epicpivot/jira-epic-rollup-vs-spreadsheets.html"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">EP</span>
+        <span>EpicPivot</span>
+        <span class="brand-sub">/ Jira Cloud Reporting</span>
+      </a>
+      <nav class="site-nav" aria-label="EpicPivot navigation">
+        <a href="./index.html">Overview</a>
+        <a href="./guides/index.html">Guides</a>
+        <a href="./jira-epic-rollup-reporting-alternative.html">Comparison</a>
+        <a href="https://dayinportugal-coder.github.io/">All Apps</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="https://dayinportugal-coder.github.io/">All Apps</a> &rsaquo;
+      <a href="./index.html">EpicPivot</a> &rsaquo;
+      <span>Guide</span>
+    </nav>
+
+    <p class="eyebrow">Jira Reporting Comparison</p>
+    <h1>Native Jira Epic Roll-up vs. Exporting to Spreadsheets vs. EpicPivot</h1>
+    <p class="lead">Every engineering team hits the same fork in the road: live with native Jira limitations, spend two hours a week rebuilding Excel pivot tables from CSV exports, or run native Forge reporting inside Jira.</p>
+    <p class="meta">Updated 2026-12-23 &middot; 5 min read &middot; By Pedro Carvalho</p>
+
+
+    <h2>The Hidden Cost of Weekly Jira-to-Excel Reporting</h2>
+    <p>Exporting Jira issues to CSV and dropping them into Excel or Google Sheets feels free because you already own the spreadsheet tool. In practice, three things break every week:</p>
+    <ol>
+      <li><strong>Stale numbers within an hour:</strong> The moment a developer logs work or moves a ticket after the Friday morning export, the spreadsheet disagrees with Jira.</li>
+      <li><strong>Broken hierarchy formulas:</strong> Jira's CSV export flattens Epics, Stories, and Sub-tasks into rows. Rebuilding parent-child sums requires fragile <code>SUMIFS</code> lookups that break whenever an issue moves between Epics.</li>
+      <li><strong>Permission leakage:</strong> Once a CSV leaves Jira and lands in email or a shared drive, Jira project permissions no longer protect sensitive client or roadmap data.</li>
+    </ol>
+
+    <h2>Side-by-Side Comparison</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Native Jira Cloud</th>
+            <th>CSV Export + Excel / Sheets</th>
+            <th>EpicPivot (Forge App)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Setup time</td>
+            <td>Built in</td>
+            <td>1–3 hours to build, 30–60 min/week to refresh</td>
+            <td>Minutes — works on existing projects &amp; JQL</td>
+          </tr>
+          <tr>
+            <td>3-level Epic &rarr; Story &rarr; Sub-task roll-up</td>
+            <td>Partial (single-project Timeline)</td>
+            <td>Manual <code>SUMIFS</code> / Power Query</td>
+            <td>Native expandable tree with live totals</td>
+          </tr>
+          <tr>
+            <td>2-dimension Pivot Table</td>
+            <td>Issue count only (no hours/points)</td>
+            <td>Manual PivotTable refresh</td>
+            <td>Interactive pivot by Epic, Assignee, Sprint, Status, Priority, Project, Fix Version</td>
+          </tr>
+          <tr>
+            <td>Time in Status &amp; bottlenecks</td>
+            <td>Not included natively</td>
+            <td>Requires changelog API scripting</td>
+            <td>Built-in Time in Status directly from Jira changelogs</td>
+          </tr>
+          <tr>
+            <td>Weekly worklogs &amp; saved views</td>
+            <td>Basic issue-level worklog</td>
+            <td>Manual date grouping</td>
+            <td>Built-in worklog view, saved views, and CSV export when needed</td>
+          </tr>
+          <tr>
+            <td>Data stays inside Atlassian</td>
+            <td>Yes</td>
+            <td>No (local files / third-party drives)</td>
+            <td>Yes — 100% Runs on Atlassian (zero external servers)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>When Each Option Actually Makes Sense</h2>
+    <ul>
+      <li><strong>Stick with native Jira</strong> if you have one team, one project, and only need to count completed issues per sprint.</li>
+      <li><strong>Use CSV/Excel exports</strong> only for one-off ad-hoc financial modeling that happens once a quarter and combines Jira with external ERP data.</li>
+      <li><strong>Use EpicPivot</strong> when managers, PMO leads, or Scrum Masters check Epic progress, logged hours, variance, or status bottlenecks every week across multiple projects and want live numbers without exporting.</li>
+    </ul>
+
+    <h2>Keeping Exports Available Without Making Them Your Workflow</h2>
+    <p>Sometimes finance or a client genuinely asks for a spreadsheet attachment. EpicPivot lets you save your team's recurring JQL views inside Jira and export clean CSVs only when someone outside Jira needs a snapshot—eliminating the weekly manual formula rebuild.</p>
+
+    <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>Can EpicPivot replace Jira-to-Excel pivot tables?</h3>
+        <p>Yes. EpicPivot includes an interactive Pivot Table that groups any project or custom JQL query by up to two dimensions (Epic, Assignee, Issue Type, Priority, Status, Status Category, Sprint, Project, or Fix Version) and sorts by logged hours, estimates, story points, variance, or completion.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How much does EpicPivot cost for small teams?</h3>
+        <p>EpicPivot is free for up to 10 Jira Cloud users and includes a 30-day free trial via the Atlassian Marketplace for larger tiers.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does EpicPivot modify any Jira issues or custom fields?</h3>
+        <p>No. EpicPivot only requests read-only Jira scopes (read:jira-work and read:jira-user) plus app storage for saved report views.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I still export to CSV for stakeholders outside Jira?</h3>
+        <p>Yes. You can save recurring views in EpicPivot and export clean CSVs whenever an external stakeholder needs a file.</p>
+      </div>
+
+    <section class="cta-box">
+      <h2>Stop rebuilding Jira pivot tables every Friday</h2>
+      <p>Run Epic roll-ups, interactive pivot tables, worklogs, and Time in Status natively inside Jira Cloud—100% on Atlassian Forge.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="./index.html">See EpicPivot Overview</a>
+        <a class="btn btn-secondary" href="./jira-epic-progress-reporting.html">Read Epic Reporting Guide</a>
+      </div>
+    </section>
+
+    <section style="margin-top:32px; padding-top:20px; border-top:1px solid var(--border);">
+      <p><strong>Related reading:</strong> <a href="./jira-epic-progress-reporting.html">Jira Epic Progress Reporting Across Projects</a> &middot; <a href="./index.html">EpicPivot Overview</a> &middot; <a href="https://dayinportugal-coder.github.io/">All Day in Portugal B2B Apps</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>EpicPivot &middot; Published by Pedro Carvalho (Day in Portugal) &middot; 100% Runs on Atlassian</div>
+      <div class="footer-links">
+        <a href="./index.html">Overview</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="https://dayinportugal-coder.github.io/">App Hub</a>
+        <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
