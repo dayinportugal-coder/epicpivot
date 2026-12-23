@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jira Story Points Roll-Up by Epic Across Projects</title>
+  <meta name="description" content="Roll up Jira Cloud story points and completion % by Epic across multiple projects without CSV exports. Compare native Jira, Automation, and Forge." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/epicpivot/jira-story-points-rollup-by-epic.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Pedro Carvalho" />
+  <meta name="theme-color" content="#0c66e4" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="EpicPivot for Jira Cloud" />
+  <meta property="og:title" content="Jira Story Points Roll-Up by Epic Across Projects" />
+  <meta property="og:description" content="Roll up Jira Cloud story points and completion % by Epic across multiple projects without CSV exports. Compare native Jira, Automation, and Forge." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/epicpivot/jira-story-points-rollup-by-epic.html" />
+  <meta property="og:image" content="https://dayinportugal-coder.github.io/epicpivot/assets/screen-1-epic-rollup.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@_peterk" />
+  <meta name="twitter:title" content="Jira Story Points Roll-Up by Epic Across Projects" />
+  <meta name="twitter:description" content="Roll up Jira Cloud story points and completion % by Epic across multiple projects without CSV exports. Compare native Jira, Automation, and Forge." />
+  <meta name="twitter:image" content="https://dayinportugal-coder.github.io/epicpivot/assets/screen-1-epic-rollup.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230c66e4%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2742%27%20font-family%3D%27system-ui%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27700%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3EEP%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./guides.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Roll Up Jira Story Points & Completion % by Epic Across Projects","description":"Roll up Jira Cloud story points and completion % by Epic across multiple projects without CSV exports. Compare native Jira, Automation, and Forge.","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Day in Portugal"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/epicpivot/jira-story-points-rollup-by-epic.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to roll up Jira Cloud Story Points by Epic across multiple projects","description":"Roll up Jira Cloud story points and completion % by Epic across multiple projects without CSV exports. Compare native Jira, Automation, and Forge.","step":[{"@type":"HowToStep","position":1,"name":"Audit Story Points field consistency","text":"Confirm whether your projects use 'Story Points' (company-managed) or 'Story point estimate' (team-managed) so totals do not drop silently."},{"@type":"HowToStep","position":2,"name":"Write a cross-project JQL filter","text":"Include every contributing project and issue type (Epic, Story, Bug, Task) so shared platform work is counted."},{"@type":"HowToStep","position":3,"name":"Choose your aggregation method","text":"Use Jira Automation for single-project static totals, or a native Forge roll-up view like EpicPivot for live multi-project Story Points, % Done, and time tracking."},{"@type":"HowToStep","position":4,"name":"Expose unestimated child issues alongside % Done","text":"Flag child stories with empty Story Points so stakeholders never mistake missing estimates for finished scope."}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why don't team-managed and company-managed Story Points sum together in native Jira?","acceptedAnswer":{"@type":"Answer","text":"Company-managed projects store points in the 'Story Points' field, while team-managed projects default to 'Story point estimate'. Standard Jira filters and Automation rules often read only one field unless both are mapped."}},{"@type":"Question","name":"Can I use Jira Automation to roll up Story Points to Epics?","acceptedAnswer":{"@type":"Answer","text":"Yes, for basic single-project setups, by triggering a rule whenever a child issue's Story Points change. However, cross-project rules count against monthly Jira Automation execution limits and break if an issue is moved between Epics without a second cleanup rule."}},{"@type":"Question","name":"How should completion % be calculated when some stories are unestimated?","acceptedAnswer":{"@type":"Answer","text":"Calculate Story Points % Done as (Done Story Points / Total Estimated Story Points) and always display the count of Unestimated child issues right beside it so the gap is visible."}},{"@type":"Question","name":"Does EpicPivot modify my Jira issues or require write permissions?","acceptedAnswer":{"@type":"Answer","text":"No. EpicPivot uses read-only Jira scopes (read:jira-work, read:jira-user) and calculates roll-ups live on Atlassian Forge without writing custom fields back to your issues."}},{"@type":"Question","name":"What else can EpicPivot roll up alongside Story Points?","acceptedAnswer":{"@type":"Answer","text":"EpicPivot rolls up Issue Count, Story Points, Original Estimate, Time Spent, Remaining Time, and % Done across Epic -> Issue -> Sub-task, plus interactive Pivot Tables and Time in Status."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Day in Portugal Apps","item":"https://dayinportugal-coder.github.io/"},{"@type":"ListItem","position":2,"name":"EpicPivot","item":"https://dayinportugal-coder.github.io/epicpivot/"},{"@type":"ListItem","position":3,"name":"How to Roll Up Jira Story Points & Completion % by Epic Across Projects","item":"https://dayinportugal-coder.github.io/epicpivot/jira-story-points-rollup-by-epic.html"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">EP</span>
+        <span>EpicPivot</span>
+        <span class="brand-sub">/ Jira Cloud Reporting</span>
+      </a>
+      <nav class="site-nav" aria-label="EpicPivot navigation">
+        <a href="./index.html">Overview</a>
+        <a href="./docs.html">Docs</a>
+        <a href="./guides/index.html">Guides</a>
+        <a href="https://dayinportugal-coder.github.io/">All Apps</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="https://dayinportugal-coder.github.io/">All Apps</a> &rsaquo;
+      <a href="./index.html">EpicPivot</a> &rsaquo;
+      <span>Story Points Roll-Up by Epic</span>
+    </nav>
+
+    <p class="eyebrow">Jira Cloud How-To & Comparison</p>
+    <h1>How to Roll Up Jira Story Points & Completion % by Epic Across Projects</h1>
+    <p class="lead">Jira Cloud does not natively sum Story Points from child issues up to Epics across multiple projects—especially when teams mix company-managed and team-managed boards. Here is a practical breakdown of the four ways to build an accurate Epic Story Points roll-up, including JQL templates and common field pitfalls.</p>
+    <p class="meta">Updated December 23, 2026 &middot; By Pedro Carvalho (Day in Portugal) &middot; 100% Runs on Atlassian Forge</p>
+
+    <h2>Comparing the 4 Ways to Roll Up Story Points by Epic</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Cross-Project</th>
+            <th>Company + Team-Managed</th>
+            <th>Maintenance Effort</th>
+            <th>Main Limitation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Native Jira Backlog / Timeline</strong></td>
+            <td>No (single board; Plans needs Premium)</td>
+            <td>Partial</td>
+            <td>Low</td>
+            <td>No cross-project Story Points + hours + risk roll-up in Standard</td>
+          </tr>
+          <tr>
+            <td><strong>Jira Automation Rule</strong></td>
+            <td>Yes (uses global rule quota)</td>
+            <td>Requires handling 2 fields</td>
+            <td>Medium–High</td>
+            <td>Drifts on bulk edits/re-parenting; hits execution limits</td>
+          </tr>
+          <tr>
+            <td><strong>Manual CSV / Excel Export</strong></td>
+            <td>Yes</td>
+            <td>Manual column merge</td>
+            <td>High (weekly)</td>
+            <td>Stale immediately; Jira data exported to local files</td>
+          </tr>
+          <tr>
+            <td><strong>EpicPivot (Atlassian Forge)</strong></td>
+            <td>Yes (any JQL query)</td>
+            <td>Yes, out of the box</td>
+            <td>Zero</td>
+            <td>Read-only reporting view (does not write back to fields)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Step-by-Step: Setting Up an Accurate Cross-Project Roll-Up</h2>
+    <ol>
+      <li><strong>Standardize your cross-project JQL scope.</strong> Pull every project contributing to a release or initiative into one filter instead of checking boards one by one.</li>
+      <li><strong>Account for both Story Point fields.</strong> In Jira Cloud, company-managed projects typically use <code>Story Points</code> while team-managed projects use <code>Story point estimate</code>. Verify your reporting tool reads both.</li>
+      <li><strong>Roll up both Story Points and Issue Count.</strong> If a team estimates Stories in points but leaves Bugs unestimated, Issue Count prevents Bug spikes from disappearing in your Epic progress bar.</li>
+      <li><strong>Track Unestimated items explicitly.</strong> An Epic with 10/10 points done and 8 unestimated stories is not 100% complete. Surface unestimated children directly in the hierarchy.</li>
+      <li><strong>Save reusable views by audience.</strong> Keep one saved JQL view for Sprint Reviews (active sprint Epics) and another for Quarterly Delivery (all open Epics across product squads).</li>
+    </ol>
+
+    <h2>Copy-Paste JQL Queries for Multi-Project Epic Scoping</h2>
+    <pre><code>-- 1. All active Epics and child work across three product projects
+project in (CORE, WEB, MOBILE)
+  AND issuetype in (Epic, Story, Task, Bug)
+  AND statusCategory != Done
+ORDER BY parent ASC, priority DESC
+
+-- 2. Spot unestimated child stories hiding inside active Epics
+project in (CORE, WEB, MOBILE)
+  AND issuetype = Story
+  AND parent is not EMPTY
+  AND "Story Points" is EMPTY
+  AND "Story point estimate" is EMPTY
+  AND statusCategory != Done</code></pre>
+
+    <h2>Troubleshooting Common Roll-Up Pitfalls</h2>
+    <ul>
+      <li><strong>Re-parented issues leave stale totals in Automation rules:</strong> If you use Jira Automation to write sums into an Epic field, moving a Story from Epic A to Epic B updates Epic B but leaves Epic A inflated unless you maintain a separate recalculation rule. Live read-only roll-ups eliminate drift completely.</li>
+      <li><strong>Sub-tasks double-counting estimates:</strong> Never estimate Story Points on both a parent Story and its Sub-tasks. Keep Story Points on Stories/Tasks and log Time Spent / Remaining Time on Sub-tasks.</li>
+      <li><strong>Archived or Done Epics cluttering the report:</strong> Scope your JQL to <code>fixVersion = "2026-Q1"</code> or active labels so completed historical Epics do not skew quarterly totals.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Security note for enterprise Jira admins:</strong> Because EpicPivot runs 100% on Atlassian Forge with read-only permissions (<code>read:jira-work</code>, <code>read:jira-user</code>), zero Jira issue data ever leaves Atlassian Cloud. Free (€0) for teams up to 10 users, with a 30-day free trial for larger tiers.
+    </div>
+
+    <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>Why don't team-managed and company-managed Story Points sum together in native Jira?</h3>
+        <p>Company-managed projects store points in the 'Story Points' field, while team-managed projects default to 'Story point estimate'. Standard Jira filters and Automation rules often read only one field unless both are mapped.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I use Jira Automation to roll up Story Points to Epics?</h3>
+        <p>Yes, for basic single-project setups, by triggering a rule whenever a child issue's Story Points change. However, cross-project rules count against monthly Jira Automation execution limits and break if an issue is moved between Epics without a second cleanup rule.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How should completion % be calculated when some stories are unestimated?</h3>
+        <p>Calculate Story Points % Done as (Done Story Points / Total Estimated Story Points) and always display the count of Unestimated child issues right beside it so the gap is visible.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does EpicPivot modify my Jira issues or require write permissions?</h3>
+        <p>No. EpicPivot uses read-only Jira scopes (read:jira-work, read:jira-user) and calculates roll-ups live on Atlassian Forge without writing custom fields back to your issues.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What else can EpicPivot roll up alongside Story Points?</h3>
+        <p>EpicPivot rolls up Issue Count, Story Points, Original Estimate, Time Spent, Remaining Time, and % Done across Epic -> Issue -> Sub-task, plus interactive Pivot Tables and Time in Status.</p>
+      </div>
+
+    <section class="cta-box">
+      <h2>See live Story Points roll-ups across every Jira project</h2>
+      <p>Skip brittle Automation rules and Friday CSV exports. EpicPivot rolls up Story Points, hours, and risk flags natively inside Jira Cloud—€0 up to 10 users.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="./index.html">Explore EpicPivot Features</a>
+        <a class="btn btn-secondary" href="./jira-epic-status-report-template.html">Get Weekly Report Template</a>
+      </div>
+    </section>
+
+    <section style="margin-top:32px; padding-top:20px; border-top:1px solid var(--border);">
+      <p><strong>Related reading:</strong> <a href="./jira-epic-status-report-template.html">Weekly Jira Epic Status Report Template</a> &middot; <a href="./jira-epic-progress-reporting.html">Cross-Project Epic Progress Reporting</a> &middot; <a href="./jira-epic-rollup-reporting-alternative.html">Lightweight Alternative to Heavy Portfolio Suites</a> &middot; <a href="./guides/jira-epic-rollup.html">Epic Roll-Up Setup Guide</a> &middot; <a href="https://dayinportugal-coder.github.io/">All Day in Portugal B2B Apps</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>EpicPivot &middot; Published by Pedro Carvalho (Day in Portugal) &middot; 100% Runs on Atlassian</div>
+      <div class="footer-links">
+        <a href="./index.html">Overview</a>
+        <a href="./docs.html">Docs</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="https://dayinportugal-coder.github.io/">App Hub</a>
+        <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

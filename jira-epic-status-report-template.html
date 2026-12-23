@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jira Epic Status Report Template (Weekly) | EpicPivot</title>
+  <meta name="description" content="Copy-paste weekly Jira Epic status report template for engineering and product leads: KPIs, RAG status, risks, and live Forge roll-up setup." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/epicpivot/jira-epic-status-report-template.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Pedro Carvalho" />
+  <meta name="theme-color" content="#0c66e4" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="EpicPivot for Jira Cloud" />
+  <meta property="og:title" content="Jira Epic Status Report Template (Weekly) | EpicPivot" />
+  <meta property="og:description" content="Copy-paste weekly Jira Epic status report template for engineering and product leads: KPIs, RAG status, risks, and live Forge roll-up setup." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/epicpivot/jira-epic-status-report-template.html" />
+  <meta property="og:image" content="https://dayinportugal-coder.github.io/epicpivot/assets/screen-1-epic-rollup.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@_peterk" />
+  <meta name="twitter:title" content="Jira Epic Status Report Template (Weekly) | EpicPivot" />
+  <meta name="twitter:description" content="Copy-paste weekly Jira Epic status report template for engineering and product leads: KPIs, RAG status, risks, and live Forge roll-up setup." />
+  <meta name="twitter:image" content="https://dayinportugal-coder.github.io/epicpivot/assets/screen-1-epic-rollup.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230c66e4%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2742%27%20font-family%3D%27system-ui%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27700%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3EEP%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./guides.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Weekly Jira Epic Status Report Template for Engineering & Product Leads","description":"Copy-paste weekly Jira Epic status report template for engineering and product leads: KPIs, RAG status, risks, and live Forge roll-up setup.","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Day in Portugal"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/epicpivot/jira-epic-status-report-template.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to produce a weekly Jira Epic status report in under 5 minutes","description":"Copy-paste weekly Jira Epic status report template for engineering and product leads: KPIs, RAG status, risks, and live Forge roll-up setup.","step":[{"@type":"HowToStep","position":1,"name":"Scope active Epics with one JQL query","text":"Filter across all contributing company-managed and team-managed projects so cross-team dependencies are not missed."},{"@type":"HowToStep","position":2,"name":"Roll up Story Points, hours, and child status counts","text":"Aggregate Story Points, Original Estimate, Time Spent, and Remaining Time from sub-tasks and stories up to each Epic."},{"@type":"HowToStep","position":3,"name":"Flag delivery risks before writing commentary","text":"Check Over Budget, Overdue, Blocked, Stale, and Unestimated items so RAG status is backed by live Jira data."},{"@type":"HowToStep","position":4,"name":"Export to Markdown or CSV and paste into your weekly update","text":"Drop the live summary into Slack, Confluence, or email and write three bullet points on decisions needed."}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How often should engineering leads send a Jira Epic status report?","acceptedAnswer":{"@type":"Answer","text":"Weekly is the right cadence for active delivery Epics. It matches sprint check-ins, catches scope creep early, and avoids daily status noise."}},{"@type":"Question","name":"Should Epic progress be measured by issue count or Story Points?","acceptedAnswer":{"@type":"Answer","text":"Report both side by side. Issue count catches stuck small tasks, while Story Points weight larger engineering effort. Always note how many child issues are still unestimated."}},{"@type":"Question","name":"Why do native Jira dashboards miss sub-task hours in Epic reports?","acceptedAnswer":{"@type":"Answer","text":"Native Jira list views and standard dashboard gadgets do not aggregate sub-task time tracking across a multi-project Epic hierarchy. A dedicated roll-up view sums sub-tasks into stories and stories into Epics automatically."}},{"@type":"Question","name":"Can EpicPivot export a weekly Epic report to Markdown or CSV?","acceptedAnswer":{"@type":"Answer","text":"Yes. EpicPivot supports one-click CSV and Markdown exports directly from any saved JQL view inside Jira Cloud, with zero external servers."}},{"@type":"Question","name":"How much does EpicPivot cost for small teams?","acceptedAnswer":{"@type":"Answer","text":"EpicPivot is €0 (free) for Jira Cloud teams up to 10 users, with a 30-day free trial via the Atlassian Marketplace for larger tiers."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Day in Portugal Apps","item":"https://dayinportugal-coder.github.io/"},{"@type":"ListItem","position":2,"name":"EpicPivot","item":"https://dayinportugal-coder.github.io/epicpivot/"},{"@type":"ListItem","position":3,"name":"Weekly Jira Epic Status Report Template for Engineering & Product Leads","item":"https://dayinportugal-coder.github.io/epicpivot/jira-epic-status-report-template.html"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">EP</span>
+        <span>EpicPivot</span>
+        <span class="brand-sub">/ Jira Cloud Reporting</span>
+      </a>
+      <nav class="site-nav" aria-label="EpicPivot navigation">
+        <a href="./index.html">Overview</a>
+        <a href="./docs.html">Docs</a>
+        <a href="./guides/index.html">Guides</a>
+        <a href="https://dayinportugal-coder.github.io/">All Apps</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="https://dayinportugal-coder.github.io/">All Apps</a> &rsaquo;
+      <a href="./index.html">EpicPivot</a> &rsaquo;
+      <span>Epic Status Report Template</span>
+    </nav>
+
+    <p class="eyebrow">Jira Cloud Template & How-To</p>
+    <h1>Weekly Jira Epic Status Report Template for Engineering & Product Leads</h1>
+    <p class="lead">A good weekly Jira Epic status report fits on one screen: RAG health, story-point completion %, logged vs. estimated hours, and the exact blockers that threaten the target date. Use the copy-paste template below and generate the numbers directly from Jira Cloud without Friday spreadsheet prep.</p>
+    <p class="meta">Updated December 23, 2026 &middot; By Pedro Carvalho (Day in Portugal) &middot; 100% Runs on Atlassian Forge</p>
+
+    <h2>Copy-Paste Weekly Jira Epic Status Report Template</h2>
+    <p>Paste this Markdown block into Confluence, Slack, or your weekly leadership email. Keep each Epic to three lines of commentary: what shipped, what is blocked, and what decision you need.</p>
+    <pre><code># Weekly Epic Status Report — Week of [YYYY-MM-DD]
+**Scope:** [Project keys or JQL filter] | **Owner:** [Name] | **Target Release:** [Fix Version / Date]
+
+## 1. Executive Summary (RAG)
+| Epic | Owner | Target Date | RAG | Points Done | Time Spent / Est. | Top Risk Flag |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [KEY-101] Billing v2 | A. Silva | 2026-01-30 | Amber | 42 / 60 (70%) | 118h / 140h | 2 Blocked, 3 Unestimated |
+| [KEY-114] SSO Rollout | M. Costa | 2026-01-16 | Green | 28 / 32 (88%) | 64h / 72h | None |
+| [KEY-129] API Rate Limits | R. Dias | 2026-01-23 | Red | 15 / 50 (30%) | 96h / 80h | Over Budget (+20%) |
+
+## 2. Shipped This Week
+- [KEY-101] Completed webhook retry queue and staging load test.
+- [KEY-114] SAML metadata validation merged and verified with QA.
+
+## 3. Blockers &amp; Decisions Needed
+- **[KEY-129] Red:** Scope grew by 18 story points after partner load testing. Decision needed by Wednesday: move analytics export to v2.1 or extend release by 1 sprint.
+- **[KEY-101] Amber:** 3 child stories still lack Story Point estimates; engineering leads to size before Tuesday stand-up.
+
+## 4. Next Week Focus
+- Close final 4 points on [KEY-114] and promote to production.
+- Burn down [KEY-101] integration bugs currently sitting in QA &gt; 4 business days.</code></pre>
+
+    <h2>The 5 KPIs Every Jira Epic Status Report Needs</h2>
+    <p>Skip vanity metrics like total comments or raw ticket volume. Stakeholders only need five numbers to judge whether an Epic will land on time:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>KPI</th>
+            <th>What It Answers</th>
+            <th>Warning Signal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Story Points % Done</strong></td>
+            <td>How much weighted engineering scope is actually closed?</td>
+            <td>Under 50% done past the calendar midpoint</td>
+          </tr>
+          <tr>
+            <td><strong>Unestimated Child Count</strong></td>
+            <td>How trustworthy is the Story Points % Done figure?</td>
+            <td>More than 15% of open child issues have blank estimates</td>
+          </tr>
+          <tr>
+            <td><strong>Time Spent vs. Original Estimate</strong></td>
+            <td>Are we burning hours faster than planned?</td>
+            <td>Logged hours exceed 85% of estimate while &gt;30% scope remains</td>
+          </tr>
+          <tr>
+            <td><strong>Active Risk Flags</strong></td>
+            <td>Which specific issues need intervention today?</td>
+            <td>Any child issue flagged Over Budget, Overdue, Blocked, or Stale</td>
+          </tr>
+          <tr>
+            <td><strong>Time in Status (P90)</strong></td>
+            <td>Where are tickets queuing instead of moving?</td>
+            <td>Code Review or QA tail latency exceeds 3 business days</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>How to Generate This Report in Under 5 Minutes</h2>
+    <ol>
+      <li><strong>Lock one JQL scope for the quarter.</strong> Save a filter covering all active release projects (both company-managed and team-managed) so you never rebuild the query on Friday afternoon.</li>
+      <li><strong>Open the Epic Roll-up Hierarchy.</strong> Group by <code>Epic &rarr; Child Issue &rarr; Sub-task</code> so sub-task hours and story points roll up into one accurate line per Epic.</li>
+      <li><strong>Sort by Risk Flags first, not alphabetically.</strong> Review every Epic with <em>Over Budget</em>, <em>Overdue</em>, <em>Blocked</em>, <em>Stale</em>, or <em>Unestimated</em> badges before writing your RAG summary.</li>
+      <li><strong>Check Time in Status for hidden queues.</strong> If an Epic looks Green on points but has tickets stuck in Review for 6 business days, downgrade it to Amber early.</li>
+      <li><strong>Export to Markdown or CSV.</strong> Copy the live table into your status template and spend your time on decisions instead of cell formulas.</li>
+    </ol>
+
+    <h2>Native Jira vs. Spreadsheets vs. EpicPivot</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Requirement</th>
+            <th>Native Jira Cloud</th>
+            <th>Manual CSV / Excel</th>
+            <th>EpicPivot (Forge)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cross-project Epic roll-up</td>
+            <td>Limited to single board or Premium Plans</td>
+            <td>Manual merge + VLOOKUP</td>
+            <td>Native across any JQL scope</td>
+          </tr>
+          <tr>
+            <td>Sub-task hours rolled to Epic</td>
+            <td>Not aggregated in dashboard lists</td>
+            <td>Requires parent-key pivot formula</td>
+            <td>Automatic 3-level roll-up</td>
+          </tr>
+          <tr>
+            <td>Automatic risk badges</td>
+            <td>Manual JQL filters per risk</td>
+            <td>Custom conditional formatting</td>
+            <td>Built-in Over Budget, Overdue, Blocked, Stale, Unestimated</td>
+          </tr>
+          <tr>
+            <td>Data residency &amp; security</td>
+            <td>Inside Atlassian Cloud</td>
+            <td>Files leave Jira to local laptops</td>
+            <td>100% Runs on Atlassian Forge (read-only scopes)</td>
+          </tr>
+          <tr>
+            <td>Small-team cost</td>
+            <td>Included</td>
+            <td>2–3 hrs/week manual time</td>
+            <td>€0 up to 10 users; 30-day free trial</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>Common reporting trap:</strong> Never call an Epic "80% done" when 6 child stories have blank Story Point fields. Always publish the unestimated count next to the percentage so leadership sees scope uncertainty immediately.
+    </div>
+
+    <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>How often should engineering leads send a Jira Epic status report?</h3>
+        <p>Weekly is the right cadence for active delivery Epics. It matches sprint check-ins, catches scope creep early, and avoids daily status noise.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should Epic progress be measured by issue count or Story Points?</h3>
+        <p>Report both side by side. Issue count catches stuck small tasks, while Story Points weight larger engineering effort. Always note how many child issues are still unestimated.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why do native Jira dashboards miss sub-task hours in Epic reports?</h3>
+        <p>Native Jira list views and standard dashboard gadgets do not aggregate sub-task time tracking across a multi-project Epic hierarchy. A dedicated roll-up view sums sub-tasks into stories and stories into Epics automatically.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can EpicPivot export a weekly Epic report to Markdown or CSV?</h3>
+        <p>Yes. EpicPivot supports one-click CSV and Markdown exports directly from any saved JQL view inside Jira Cloud, with zero external servers.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How much does EpicPivot cost for small teams?</h3>
+        <p>EpicPivot is €0 (free) for Jira Cloud teams up to 10 users, with a 30-day free trial via the Atlassian Marketplace for larger tiers.</p>
+      </div>
+
+    <section class="cta-box">
+      <h2>Generate weekly Jira Epic reports without CSV exports</h2>
+      <p>EpicPivot runs 100% on Atlassian Forge with read-only Jira scopes, saved JQL views, CSV/Markdown export, €0 free tier up to 10 users, and a 30-day free trial.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="./index.html">Explore EpicPivot</a>
+        <a class="btn btn-secondary" href="./jira-story-points-rollup-by-epic.html">Story Points Roll-Up Guide</a>
+      </div>
+    </section>
+
+    <section style="margin-top:32px; padding-top:20px; border-top:1px solid var(--border);">
+      <p><strong>Related reading:</strong> <a href="./jira-story-points-rollup-by-epic.html">Jira Story Points Roll-Up by Epic</a> &middot; <a href="./jira-epic-progress-reporting.html">Cross-Project Epic Progress Reporting</a> &middot; <a href="./jira-epic-rollup-vs-spreadsheets.html">Epic Roll-Up vs. Spreadsheets</a> &middot; <a href="./guides/jira-epic-rollup.html">Epic Roll-Up Documentation</a> &middot; <a href="https://dayinportugal-coder.github.io/">All Day in Portugal B2B Apps</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>EpicPivot &middot; Published by Pedro Carvalho (Day in Portugal) &middot; 100% Runs on Atlassian</div>
+      <div class="footer-links">
+        <a href="./index.html">Overview</a>
+        <a href="./docs.html">Docs</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="https://dayinportugal-coder.github.io/">App Hub</a>
+        <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

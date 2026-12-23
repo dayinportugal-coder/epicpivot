@@ -36,3 +36,5 @@
 - **Does EpicPivot send Jira data to external servers?** No. EpicPivot is built on Atlassian Forge, so all JQL queries and aggregations execute inside Atlassian's cloud infrastructure.
 - **Can EpicPivot replace manual CSV exports to Excel or Google Sheets?** Yes. EpicPivot computes live epic roll-ups, pivot tables, worklog totals, and Time in Status metrics directly inside Jira Cloud.
 - **Does EpicPivot work with both Team-Managed and Company-Managed Jira projects?** Yes. EpicPivot reads standard Jira Cloud hierarchy, story points, statuses, and worklogs across both project types.
+- [Jira Epic Status Report Template (Weekly) | EpicPivot](https://dayinportugal-coder.github.io/epicpivot/jira-epic-status-report-template.html): Copy-paste weekly Jira Epic status report template for engineering and product leads: KPIs, RAG status, risks, and live Forge roll-up setup.
+- [Jira Story Points Roll-Up by Epic Across Projects](https://dayinportugal-coder.github.io/epicpivot/jira-story-points-rollup-by-epic.html): Roll up Jira Cloud story points and completion % by Epic across multiple projects without CSV exports. Compare native Jira, Automation, and Forge.
