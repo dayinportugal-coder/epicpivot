@@ -238,12 +238,40 @@
       gap: 16px;
     }
     .footer-links a { color: var(--text-secondary); }
-</style>
+
+    .product-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 20px; }
+    .shot-card { margin: 0; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background: #f8fafc; box-shadow: 0 1px 3px rgba(15,23,42,.05); transition: transform .16s ease, box-shadow .16s ease; }
+    .shot-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -6px rgba(15,23,42,.1); }
+    .shot-card img { width: 100%; height: auto; display: block; border-bottom: 1px solid #e2e8f0; }
+    .shot-card figcaption { padding: 12px 15px; font-size: 13.5px; color: #334155; line-height: 1.5; }
+    html, body { overflow-x: clip; }
+    table { display: block; max-width: 100%; overflow-x: auto; }
+    @media (max-width: 720px) { .product-gallery { grid-template-columns: 1fr; } }
+
+  </style>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="EpicPivot — Jira Cloud Epic Roll-up & Pivot Reporting" />
   <meta property="og:description" content="100% Atlassian Forge reporting for Jira Cloud: Epic roll-ups, interactive pivot tables, worklogs, and Time in Status with zero external servers." />
   <meta property="og:url" content="https://dayinportugal-coder.github.io/epicpivot/" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"EpicPivot","applicationCategory":"BusinessApplication","operatingSystem":"Web (Jira Cloud)","description":"100% Atlassian Forge reporting for Jira Cloud: Epic roll-ups, interactive pivot tables, worklogs, and Time in Status with zero external servers.","url":"https://dayinportugal-coder.github.io/epicpivot/","author":{"@type":"Person","name":"Pedro Carvalho"}}</script>
+
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Pedro Carvalho" />
+  <meta name="theme-color" content="#0c66e4" />
+  <meta property="og:site_name" content="EpicPivot for Jira Cloud" />
+  <meta property="og:image" content="https://dayinportugal-coder.github.io/epicpivot/assets/screen-1-epic-rollup.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@_peterk" />
+  <meta name="twitter:title" content="EpicPivot — Jira Cloud Epic Roll-up &amp; Pivot Reporting" />
+  <meta name="twitter:description" content="100% Atlassian Forge reporting for Jira Cloud: Epic roll-ups, interactive pivot tables, worklogs, and Time in Status with zero external servers." />
+  <meta name="twitter:image" content="https://dayinportugal-coder.github.io/epicpivot/assets/screen-1-epic-rollup.png" />
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does EpicPivot send Jira data to external servers?", "acceptedAnswer": {"@type": "Answer", "text": "No. EpicPivot is built on Atlassian Forge, so all JQL queries and aggregations execute inside Atlassian's cloud infrastructure."}}, {"@type": "Question", "name": "Can EpicPivot replace manual CSV exports to Excel or Google Sheets?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. EpicPivot computes live epic roll-ups, pivot tables, worklog totals, and Time in Status metrics directly inside Jira Cloud."}}, {"@type": "Question", "name": "Does EpicPivot work with both Team-Managed and Company-Managed Jira projects?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. EpicPivot reads standard Jira Cloud hierarchy, story points, statuses, and worklogs across both project types."}}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Pedro Carvalho Apps", "item": "https://dayinportugal-coder.github.io/"}, {"@type": "ListItem", "position": 2, "name": "EpicPivot", "item": "https://dayinportugal-coder.github.io/epicpivot/"}]}
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230c66e4%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2742%27%20font-family%3D%27system-ui%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27700%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3EEP%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
 
@@ -396,6 +424,32 @@
         <li><a href="https://dayinportugal-coder.github.io/">All Day in Portugal B2B Apps (Hub)</a></li>
       </ul>
     </section>
+  
+    <section class="section" id="product-preview">
+      <div class="container">
+        <h2>Inside EpicPivot</h2>
+        <p class="section-lead">Real interface views from EpicPivot for Jira Cloud — clean native UI built directly inside Jira Cloud.</p>
+        <div class="product-gallery">
+        <figure class="shot-card">
+          <img src="assets/screen-1-epic-rollup.png" alt="EpicPivot Epic progress roll-up dashboard in Jira Cloud" width="1920" height="1072" loading="lazy" decoding="async" />
+          <figcaption>Epic Progress Roll-Up — Live completion bars across story points, issue counts, and logged time.</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="assets/screen-2-pivot-table.png" alt="EpicPivot interactive pivot table in Jira Cloud" width="1920" height="1072" loading="lazy" decoding="async" />
+          <figcaption>Interactive Pivot Tables — Slice Jira issues by assignee, sprint, status, or component in seconds.</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="assets/screen-3-time-in-status.png" alt="EpicPivot Time in Status bottleneck chart in Jira Cloud" width="1920" height="1072" loading="lazy" decoding="async" />
+          <figcaption>Time in Status — Spot review and QA bottlenecks without exporting to spreadsheets.</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="assets/screen-4-worklogs.png" alt="EpicPivot worklog reporting view in Jira Cloud" width="1920" height="1072" loading="lazy" decoding="async" />
+          <figcaption>Worklog Summaries — Roll up logged hours per epic, project, and team member.</figcaption>
+        </figure>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">

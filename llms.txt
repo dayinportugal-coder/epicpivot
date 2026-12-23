@@ -1,0 +1,38 @@
+# EpicPivot for Jira Cloud
+
+> Native Atlassian Forge reporting add-on for Jira Cloud providing Epic progress roll-up, pivot tables, worklog summaries, and Time in Status analytics with zero external servers.
+
+## Overview
+- **Publisher:** Pedro Carvalho (Day in Portugal)
+- **Platform:** Jira Cloud
+- **Website:** https://dayinportugal-coder.github.io/epicpivot/
+- **Product Suite Hub:** https://dayinportugal-coder.github.io/
+- **Support & Contact:** dayinportugal@gmail.com
+- **Last Updated:** 2026-12-23
+
+## Key Capabilities
+- Epic progress roll-up across child issues, story points, and time tracking.
+- Interactive Jira pivot tables grouped by assignee, status, priority, or custom fields.
+- Time in Status bottleneck analysis across workflow states.
+- Team worklog roll-ups and CSV export without manual spreadsheet exports.
+- 100% Atlassian Forge native architecture — data never leaves your Jira Cloud instance.
+
+## Pages & Documentation
+- [Documentation — EpicPivot for Jira Cloud](https://dayinportugal-coder.github.io/epicpivot/docs.html): Setup guide, JQL scoping, Epic roll-ups, pivot dimensions, Time in Status modes, saved views, and CSV/Markdown exports for EpicPivot on Jira Cloud.
+- [Jira Cloud Reporting Guides — EpicPivot](https://dayinportugal-coder.github.io/epicpivot/guides/): Practical Jira Cloud reporting guides covering Epic roll-ups, interactive Pivot Tables, Weekly Worklogs, and Time in Status bottleneck analysis.
+- [Jira Cloud Epic Roll-up: Story Points, Estimates & % Done — EpicPivot](https://dayinportugal-coder.github.io/epicpivot/guides/jira-epic-rollup.html): Roll up Story Points, Original Estimates, Time Spent, Remaining Time, and % Done across Epic -> Issue -> Sub-task in company-managed and team-managed Jira Cloud projects.
+- [Jira Cloud Pivot Table Reporting & Worklogs — EpicPivot](https://dayinportugal-coder.github.io/epicpivot/guides/jira-pivot-table-reporting.html): Group any Jira Cloud project or JQL query by Epic, Assignee, Sprint, Status, Priority, Issue Type, or Fix Version — plus Weekly Worklogs — without exporting to Excel.
+- [Jira Cloud Time in Status & Cycle-Time Bottleneck Report — EpicPivot](https://dayinportugal-coder.github.io/epicpivot/guides/jira-time-in-status.html): Measure Jira Cloud Time in Status using Business Hours or Calendar Hours with Avg, Median, and P90 percentiles to find where issues stall before delivery.
+- [EpicPivot — Jira Cloud Epic Roll-up & Pivot Reporting](https://dayinportugal-coder.github.io/epicpivot/): 100% Atlassian Forge reporting for Jira Cloud: Epic roll-ups, interactive pivot tables, worklogs, and Time in Status with zero external servers.
+- [Jira Epic Progress Reporting Across Projects | EpicPivot](https://dayinportugal-coder.github.io/epicpivot/jira-epic-progress-reporting.html): Track Jira Cloud epic progress, story points, time spent, and delivery risks across projects without manual CSV exports or broken formulas.
+- [Jira Cross-Project Epic Rollup Report — Lightweight Alternative to Structure & Advanced Roadmaps | EpicPivot](https://dayinportugal-coder.github.io/epicpivot/jira-epic-rollup-reporting-alternative.html): Compare EpicPivot vs heavier Jira portfolio suites and manual Excel exports. 100% Runs on Atlassian Forge app for cross-project Epic roll-ups, pivot tables, worklogs, and Time in Status.
+- [Jira Epic Rollup vs. Spreadsheets vs. EpicPivot](https://dayinportugal-coder.github.io/epicpivot/jira-epic-rollup-vs-spreadsheets.html): Compare native Jira epic views, manual CSV/Excel exports, and EpicPivot for cross-project story points, hours, and delivery risk tracking.
+- [Privacy Policy — EpicPivot for Jira Cloud](https://dayinportugal-coder.github.io/epicpivot/privacy.html): Privacy Policy for EpicPivot, a 100% Atlassian Forge Jira Cloud application with zero external servers and zero data egress.
+- [Security & Data Residency — EpicPivot for Jira Cloud](https://dayinportugal-coder.github.io/epicpivot/security.html): EpicPivot runs 100% on Atlassian Forge with zero external egress, no third-party servers, and strict asUser() Jira permission enforcement.
+- [Support — EpicPivot for Jira Cloud](https://dayinportugal-coder.github.io/epicpivot/support.html): Get technical support, report bugs, or request features for EpicPivot on Jira Cloud.
+- [Terms of Service — EpicPivot for Jira Cloud](https://dayinportugal-coder.github.io/epicpivot/terms.html): Terms of Service for EpicPivot for Jira Cloud, published by Pedro Carvalho.
+
+## Frequently Asked Questions
+- **Does EpicPivot send Jira data to external servers?** No. EpicPivot is built on Atlassian Forge, so all JQL queries and aggregations execute inside Atlassian's cloud infrastructure.
+- **Can EpicPivot replace manual CSV exports to Excel or Google Sheets?** Yes. EpicPivot computes live epic roll-ups, pivot tables, worklog totals, and Time in Status metrics directly inside Jira Cloud.
+- **Does EpicPivot work with both Team-Managed and Company-Managed Jira projects?** Yes. EpicPivot reads standard Jira Cloud hierarchy, story points, statuses, and worklogs across both project types.
